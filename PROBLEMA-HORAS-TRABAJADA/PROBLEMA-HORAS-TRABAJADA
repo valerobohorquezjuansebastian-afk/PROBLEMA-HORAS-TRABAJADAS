@@ -1,0 +1,23 @@
+# Matriz de horas trabajadas
+equipo = [
+    ["Ana", 8, 9, 8, 9, 8],
+    ["Luis", 7, 7, 7, 7, 7],
+    ["Marta", 10, 9, 8, 7, 6],
+    ["Pedro", 9, 9, 9, 9, 9]
+]
+
+# Función para calcular total y clasificación
+def calcular_jornada(recurso):
+    nombre = recurso[0]
+    horas = sum(recurso[1:])  # suma de lunes a viernes
+    if horas > 40:
+        clasificacion = "Sobretiempo"
+    else:
+        clasificacion = "Horario Estándar"
+    return nombre, horas, clasificacion
+
+# Generar informe
+print("Informe de horas semanales:\n")
+for r in equipo:
+    nombre, total, clasificacion = calcular_jornada(r)
+    print(f"{nombre}: {total} horas → {clasificacion}")
